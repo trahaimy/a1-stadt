@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>A1 Sprechen - Die Stadt</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f3f5f7;
+    text-align:center;
+    padding:20px;
+}
+
+.card{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+img{
+    width:700px;
+    height:420px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.frage{
+    font-size:32px;
+    font-weight:bold;
+    margin:20px;
+    color:#2c3e50;
+}
+
+.tipp{
+    margin-top:20px;
+    padding:15px;
+    background:#eef6ff;
+    border-radius:10px;
+    font-size:20px;
+    text-align:left;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#3498db;
+    color:white;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+.zaehler{
+    margin-bottom:15px;
+    font-size:18px;
+    color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="zaehler" id="zaehler"></div>
+
+<img id="bild" src="">
+
+<div class="frage" id="frage"></div>
+
+<div class="tipp" id="tipp"></div>
+
+<button onclick="naechsteFrage()">
+Nächste Frage
+</button>
+
+</div>
+
+<script>
+
+const fragen = [
+
+{
+bild:"stadtname.jpg",
+frage:"Wie heißt deine Stadt?",
+tipp:"Redemittel: ich komme aus, ich wohne in | Vokabeln: Stadt, Dorf, Heimat"
+},
+
+{
+bild:"grossklein.jpg",
+frage:"Ist deine Stadt groß oder klein?",
+tipp:"Redemittel: sehr, ziemlich, nicht so | Vokabeln: groß, klein, modern, alt"
+},
+
+{
+bild:"park.jpg",
+frage:"Was gefällt dir in deiner Stadt?",
+tipp:"Redemittel: besonders, sehr, wirklich | Vokabeln: Park, Café, Markt, Altstadt, Aussicht"
+},
+
+{
+bild:"geschaeft.jpg",
+frage:"Gibt es viele Geschäfte in deiner Stadt?",
+tipp:"Redemittel: ja, nein, viele, wenige | Vokabeln: Geschäft, Laden, Supermarkt"
+},
+
+{
+bild:"wetter.jpg",
+frage:"Wie ist das Wetter in deiner Stadt?",
+tipp:"Redemittel: meistens, oft, manchmal | Vokabeln: sonnig, warm, kalt, regnerisch"
+},
+
+{
+bild:"verkehr.jpg",
+frage:"Wie fährst du in deiner Stadt?",
+tipp:"Redemittel: normalerweise, oft, manchmal | Vokabeln: Bus, Fahrrad, Auto, zu Fuß"
+},
+
+{
+bild:"freizeit.jpg",
+frage:"Was kann man in deiner Stadt machen?",
+tipp:"Redemittel: zum Beispiel, vielleicht, gern | Vokabeln: Kino, Restaurant, Park, Sport"
+},
+
+{
+bild:"touristen.jpg",
+frage:"Gibt es Touristen in deiner Stadt?",
+tipp:"Redemittel: ja, nein, viele, wenige | Vokabeln: Tourist, Hotel, Sehenswürdigkeit, Schloss"
+},
+
+{
+bild:"natur.jpg",
+frage:"Gibt es Natur in deiner Stadt?",
+tipp:"Redemittel: in der Nähe, nicht weit, sehr | Vokabeln: Natur, Landschaft, Meer, Wald"
+},
+
+{
+bild:"leben.jpg",
+frage:"Möchtest du später in deiner Stadt wohnen?",
+tipp:"Redemittel: vielleicht, später, auf jeden Fall | Vokabeln: Heimat, Arbeit, Familie, Studium"
+}
+
+];
+
+let index = 0;
+
+function anzeigen(){
+
+document.getElementById("bild").src =
+fragen[index].bild;
+
+document.getElementById("frage").innerHTML =
+fragen[index].frage;
+
+document.getElementById("tipp").innerHTML =
+fragen[index].tipp;
+
+document.getElementById("zaehler").innerHTML =
+"Frage " + (index+1) + " von " + fragen.length;
+}
+
+function naechsteFrage(){
+
+index++;
+
+if(index >= fragen.length){
+index = 0;
+}
+
+anzeigen();
+}
+
+anzeigen();
+
+</script>
+
+</body>
+</html>
